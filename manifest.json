@@ -1,0 +1,10 @@
+{
+  "id": "folder-autosync",
+  "name": "Folder AutoSync",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Synchronise automatiquement des dossiers de votre vault vers d'autres emplacements sur votre ordinateur",
+  "author": "Uriel Lahoussaye",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

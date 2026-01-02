@@ -1,0 +1,16 @@
+.sync-rules-container {
+  margin-top: 10px;
+}
+
+.sync-rule {
+  background-color: var(--background-secondary);
+}
+
+.sync-rule .setting-item {
+  border: none;
+  padding: 5px 0;
+}
+
+.sync-rule .setting-item-control input[type="text"] {
+  width: 100%;
+}
