@@ -6,14 +6,33 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const TARGET_VAULT = String.raw`\\EGIDE\Uriel Lahoussaye\Documents\Mon Cerveau (SYNC)`;
+const FALLBACK_TARGET_VAULT = "";
 const PLUGIN_FOLDER_NAME = "folder-autosync";
 
 async function deploy() {
   try {
     console.log("🚀 Déploiement du plugin...");
 
+    let targetVault = TARGET_VAULT;
+
+    if (!fs.existsSync(TARGET_VAULT) && FALLBACK_TARGET_VAULT) {
+      console.log(
+        `⚠️  Target principal non trouvé, utilisation du fallback...`
+      );
+      targetVault = FALLBACK_TARGET_VAULT;
+    }
+
+    if (!fs.existsSync(targetVault)) {
+      console.error(`❌ Aucun vault trouvé (ni principal ni fallback).`);
+      console.error(`   Vault principal: ${TARGET_VAULT}`);
+      if (FALLBACK_TARGET_VAULT) {
+        console.error(`   Vault fallback: ${FALLBACK_TARGET_VAULT}`);
+      }
+      process.exit(1);
+    }
+
     const pluginsPath = path.join(
-      TARGET_VAULT,
+      targetVault,
       ".obsidian",
       "plugins",
       PLUGIN_FOLDER_NAME
